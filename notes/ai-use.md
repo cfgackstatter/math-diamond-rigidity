@@ -20,6 +20,7 @@ It is not an author.
 - Notation polish in the null-lemma proof: the spatial electric bilinear form is written \(\mathcal{E}(x,y)\), so that it is distinct from the scalar contraction \(E(v)\).
 - First public GitHub commit and release `v1.0.0`. After the author enabled the Zenodo GitHub integration, the release was archived and the all-versions DOI `10.5281/zenodo.25793540` was inserted in `paper/references.bib`. Release `v1.0.1` archives that citation.
 - Palomar metadata repair in `formalization.yaml`: the local note is recorded as an original proof, cited papers use the Palomar source types, and the review status is `unchecked`.
+- GitHub Pages was enabled for the documentation deploy, and Lean Action CI was restricted to `main`, pull requests, and manual runs so tag pushes no longer fail the Pages deploy.
 
 ## Human responsibility
 
