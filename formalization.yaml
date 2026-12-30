@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: math-diamond-rigidity
+  description: >-
+    Algebraic core of causal-diamond volume rigidity in Minkowski space.
+    A symmetric bilinear form whose combination pR + q Ric(u,u) vanishes
+    for every unit timelike u is zero once q ≠ 0 and q ≠ p d. A vacuum
+    quartic a C² + b K(u) + c E(u) that vanishes on the unit timelike
+    hyperboloid forces E = 0 on the null cone and vanishing of the Weyl
+    tensor on every screen. A Weyl tensor vanishing on every screen is
+    zero in dimension at least 4.
+  authors:
+    - Christoph Gackstatter
+  responsible_maintainers:
+    - Christoph Gackstatter
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+sources:
+  - title: The algebraic core of causal-diamond volume rigidity
+    authors:
+      - Christoph Gackstatter
+    type: preprint
+    location: paper/main.tex, Theorem 1
+    relationship: formalizes
+    note: >-
+      Draft of 30 December 2026, not yet deposited. The geometric
+      diamond-volume theorem is the motivation, not the frozen statement.
+    author_endorsement: participated
+  - title: Lorentzian geometry as determined by the volumes of small truncated light cones
+    authors:
+      - Rainer Schimming
+    type: article
+    relationship: background
+    note: >-
+      Nearest published rigidity theorem, for truncated light cones rather
+      than causal diamonds. Archivum Mathematicum 24 (1988), no. 1, 5–15.
+    author_endorsement: n/a
+  - title: The geometry of small causal diamonds
+    authors:
+      - G. W. Gibbons
+      - S. N. Solodukhin
+    id: doi:10.1016/j.physletb.2007.04.024
+    type: article
+    relationship: background
+    note: Order-τ² diamond volume coefficient.
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: independent
+    note: >-
+      Mathlib has no Lorentzian manifold library sufficient for causal
+      diamonds. The formalization is the algebraic core on ℝ × W.
+
+classification:
+  arxiv:
+    - math.DG
+    - gr-qc
+    - math.MG
+  msc2020:
+    - 53C50
+    - 53C24
+    - 83C20
+    - 68V20
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Cursor Grok 4.6
+      framework: interactive coding agent in the editor, directed by the author
+      prompting_notes: >-
+        The agent proposed the algebraic core, searched the literature,
+        wrote the Lean definitions and proofs, and the paper draft.
+        Log in notes/ai-use.md.
+  notes: >-
+    No autonomous run. Every step was requested by the author in a chat
+    session.
+
+status:
+  scope: >-
+    Algebraic statements on Minkowski space. Challenge.lean states four
+    theorems with sorry by design. The proofs are in
+    DiamondRigidity and are exported by Solution.lean with no
+    sorry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: DiamondRigidity.ricci_eq_zero_of_timelike
+      file: DiamondRigidity/Ricci.lean
+      comparator_config: comparator.json
+    - declaration: DiamondRigidity.weylE_eq_zero_of_timelike
+      file: DiamondRigidity/Null.lean
+      comparator_config: comparator.json
+    - declaration: DiamondRigidity.weyl_eq_zero_on_screen_of_weylE
+      file: DiamondRigidity/Screen.lean
+      comparator_config: comparator.json
+    - declaration: DiamondRigidity.weyl_eq_zero_of_null
+      file: DiamondRigidity/Weyl.lean
+      comparator_config: comparator.json
+
+fidelity:
+  divergences: >-
+    The frozen theorem is the algebraic core, not the geometric
+    diamond-volume statement. Minkowski space is modelled as ℝ × W with
+    an orthonormal basis of W. The geometric expansion coefficients are
+    motivation; only the inequalities q ≠ 0, q ≠ p d, and c ≠ 0 enter
+    the Lean theorems.
+
+review:
+  status: not reviewed
+  notes: >-
+    The statement agreement between Challenge.lean and Solution.lean was
+    checked with scripts/compare_challenge.py, a local substitute. The
+    Comparator tool itself has not been run.

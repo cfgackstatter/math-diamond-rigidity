@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{The algebraic core of causal-diamond volume rigidity}
+\author{Christoph Gackstatter}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(W\) be a finite-dimensional real inner product space, and equip
+Minkowski space \(\R\times W\) with the Lorentz form
+\(g\bigl((s,x),(t,y)\bigr)=-st+\langle x,y\rangle\). We prove three
+algebraic statements. A symmetric bilinear form \(\Ric\) whose
+combination \(pR+q\,\Ric(u,u)\) vanishes for every unit timelike \(u\)
+is identically zero, provided \(q\neq 0\) and \(q\neq pd\). If \(C\) is
+an algebraic Weyl tensor and \(a\,C^2+b\,K(u)+c\,E(u)\) vanishes for
+every unit timelike \(u\), with \(c\neq 0\), then \(E\) vanishes on the
+null cone and \(C\) vanishes on every null screen. An algebraic Weyl
+tensor that vanishes on every null screen is zero in dimension at least
+\(4\). These are the pointwise algebraic steps that pass from vanishing
+of the order-\(\tau^2\) and vacuum order-\(\tau^4\) coefficients in the
+small-diamond volume expansion to vanishing of the Ricci and Weyl
+tensors. The three statements are formalized in Lean~4
+\cite{GackstatterLean2026}.
+\end{abstract}
+
+\section{Introduction}
+
+Gackstatter and Gackstatter related volume defects of truncated light
+cones to curvature in four-dimensional Lorentzian geometry
+\cite{Gackstatter1984}. Schimming proved that a Lorentzian manifold of
+dimension at least \(3\) is flat if every sufficiently small truncated
+light cone has the Minkowski volume of the same altitude, and that the
+same volumes detect Ricci-flatness \cite{Schimming1988}. The
+corresponding question for causal diamonds remains open in the published
+literature. For \(m\in M\), a unit timelike \(u\in T_mM\) and small
+\(\tau>0\), write \(D(m,u,\tau)=I^+(p)\cap I^-(q)\) for the Alexandrov
+interval whose tips \(p\) and \(q\) lie at proper time \(\tau/2\) from
+\(m\) along \(u\).
+
+The small-diamond volume admits an expansion
+\begin{equation}
+\label{eq:vol}
+  \operatorname{Vol} D(m,u,\tau)
+  =\omega_d\tau^d\bigl(1+a_2(m,u)\,\tau^2+a_4(m,u)\,\tau^4+o(\tau^4)\bigr),
+\end{equation}
+where \(\omega_d=\operatorname{vol}(B^{d-1})/(d\,2^{d-1})\) is the
+Minkowski volume of the diamond of duration \(1\). Gibbons and
+Solodukhin computed the first coefficient in every dimension
+\cite{GibbonsSolodukhin2007}:
+\begin{equation}
+\label{eq:a2}
+  a_2=pR+q\,\Ric(u,u),\qquad
+  p=-\frac{d}{24(d+1)(d+2)},\qquad
+  q=\frac{d}{24(d+1)}.
+\end{equation}
+In a Ricci-flat neighbourhood the next coefficient is a quadratic
+orthogonal invariant of the Weyl tensor. The natural contractions are
+\[
+  C^2=C_{abcd}C^{abcd},\qquad
+  K(u)=C_{ubcd}C_u{}^{bcd},\qquad
+  E(u)=C_{aubu}C^{a}{}_{u}{}^{b}{}_{u},
+\]
+and one expects
+\begin{equation}
+\label{eq:a4}
+  a_4=a\,C^2+b\,K(u)+c\,E(u)
+\end{equation}
+for constants \(a,b,c\) depending only on \(d\). On a vacuum plane wave
+the coefficient of \(E(u)\) is
+\begin{equation}
+\label{eq:cd}
+  c_d=\frac{d(7d+22)}{2880(d+1)(d+3)}>0.
+\end{equation}
+The published vacuum formula of Wang~\cite{Wang2019} is not used below.
+
+The expansion~\eqref{eq:vol}, the identification~\eqref{eq:a2}, the
+expected form~\eqref{eq:a4} and the constant~\eqref{eq:cd} are
+geometric. They motivate the algebra, and they are not proved in this
+note. The theorems below are the corresponding pointwise statements on
+Minkowski space \(\R\times W\). The Lean~4 formalization
+\cite{GackstatterLean2026} consists of the statement file
+\texttt{Challenge.lean} and the proofs in
+\texttt{DiamondRigidity/}, compiled against Lean
+\texttt{v4.38.0-rc2} and Mathlib \texttt{v4.38.0-rc2}
+\cite{MouraUllrich2021,Mathlib2020}.
+
+\section{Minkowski space}
+
+Let \(W\) be a finite-dimensional real inner product space, and write
+\(d=\dim(\R\times W)\). Minkowski space is \(\R\times W\) with the
+Lorentz form
+\[
+  g\bigl((s,x),(t,y)\bigr)=-st+\langle x,y\rangle.
+\]
+A vector \(v\) is timelike if \(g(v,v)<0\), null if \(g(v,v)=0\), and
+unit timelike if \(g(v,v)=-1\). The Lorentz trace of a bilinear form
+\(B\) is
+\[
+  \operatorname{tr}_g B=\sum_a \varepsilon_a B(e_a,e_a),
+\]
+where \((e_a)\) is any \(g\)-orthonormal frame and
+\(\varepsilon_a=g(e_a,e_a)\). In particular the trace of \(g\) itself is
+\(d\).
+
+\begin{definition}
+\label{def:weyl}
+An algebraic Weyl tensor on \(\R\times W\) is a quadrilinear form \(C\)
+satisfying, for all vectors,
+\begin{align*}
+  C(v,w,x,y)&=-C(w,v,x,y)=-C(v,w,y,x),\\
+  C(v,w,x,y)&=C(x,y,v,w),\\
+  C(v,w,x,y)+C(v,x,y,w)+C(v,y,w,x)&=0,
+\end{align*}
+and
+\[
+  \sum_a\varepsilon_a C(e_a,x,e_a,y)=0
+\]
+in one, hence every, \(g\)-orthonormal frame. The last identity is
+trace-freeness. The cyclic identity is the first Bianchi identity.
+\end{definition}
+
+The contractions associated with \(C\) are
+\begin{equation}
+\label{eq:contractions}
+  C^2=C_{abcd}C^{abcd},\qquad
+  K(v)=C_{vbcd}C_v{}^{bcd},\qquad
+  E(v)=C_{avbv}C^{a}{}_{v}{}^{b}{}_{v},
+\end{equation}
+indices being raised with \(g\). In a \(g\)-orthonormal frame these are
+the corresponding signed sums of squares. In particular \(E(v)\) is a
+sum of squares of the components \(C(e_a,v,e_c,v)\) with the Lorentz
+signs, and \(E\) is homogeneous of degree \(4\).
+
+If \(k\) is null, the screen of \(k\) is the quotient space
+\(k^\perp/\R k\). Equivalently, after choosing a complementary null
+vector, it is a spacelike \((d-2)\)-plane orthogonal to \(k\). We say
+that \(C\) vanishes on the screen of \(k\) if \(C(k,x,k,y)=0\) whenever
+\(g(k,x)=g(k,y)=0\).
+
+\begin{theorem}
+\label{thm:core}
+Let \(W\) be a finite-dimensional real inner product space, and let
+\(d=\dim(\R\times W)\).
+\begin{enumerate}
+\item[\textup{(a)}]
+Let \(\Ric\) be a symmetric bilinear form on \(\R\times W\), and write
+\(R\) for its Lorentz trace. Let \(p,q\in\R\) with \(q\neq 0\) and
+\(q\neq pd\). If \(pR+q\,\Ric(u,u)=0\) for every unit timelike \(u\),
+then \(\Ric=0\).
+\item[\textup{(b)}]
+Let \(a,b,c\in\R\) with \(c\neq 0\), and let \(C\) be an algebraic Weyl
+tensor. If \(a\,C^2+b\,K(u)+c\,E(u)=0\) for every unit timelike \(u\),
+then \(E(k)=0\) for every null vector \(k\). In that case
+\(C(k,x,k,y)=0\) for every null \(k\) and all \(x,y\) orthogonal to
+\(k\).
+\item[\textup{(c)}]
+If \(d\ge 4\) and \(C\) is an algebraic Weyl tensor with
+\(C(k,x,k,y)=0\) for every null \(k\) and all \(x,y\) orthogonal to
+\(k\), then \(C=0\).
+\end{enumerate}
+\end{theorem}
+
+The three parts are independent of the geometric coefficients
+in~\eqref{eq:a2} and~\eqref{eq:a4}, except through the inequalities
+\(q\neq 0\), \(q\neq pd\) and \(c\neq 0\). For~\eqref{eq:a2} one has
+\(q-pd=d/(12(d+2))\neq 0\).
+
+\section{The Ricci step}
+
+\begin{proof}[Proof of Theorem~\ref{thm:core}(a)]
+Write \(Q(v)=\Ric(v,v)\). If \(v\) is timelike, then
+\(u=v/\sqrt{-g(v,v)}\) is unit timelike, and the hypothesis together
+with homogeneity gives
+\begin{equation}
+\label{eq:timelike}
+  q\,Q(v)=pR\,g(v,v).
+\end{equation}
+The same identity holds for every vector. Indeed, the time axis
+\(e_0=(1,0)\) is unit timelike, so~\eqref{eq:timelike} applies to
+\(e_0\). For arbitrary \(v=(s,x)\), both
+\[
+  \bigl(|s|+\|x\|+1\bigr)e_0\pm v
+\]
+are timelike, and expanding~\eqref{eq:timelike} for these two vectors
+and subtracting the contribution of \(e_0\) yields~\eqref{eq:timelike}
+for \(v\).
+
+Polarization, using symmetry of \(\Ric\), gives
+\[
+  \Ric(v,w)=\tfrac12\bigl(Q(v+w)-Q(v)-Q(w)\bigr)
+\]
+and likewise for \(g\). Therefore \(q\,\Ric=pR\,g\). Taking the Lorentz
+trace produces \(qR=pRd\). The hypothesis \(q\neq pd\) forces \(R=0\),
+and then \(q\neq 0\) forces \(\Ric=0\).
+\end{proof}
+
+\section{Restriction to the null cone}
+
+The combination \(a\,C^2+b\,K(u)+c\,E(u)\) extends from the unit
+timelike hyperboloid to the homogeneous polynomial of degree four
+\begin{equation}
+\label{eq:Q}
+  Q(v)=a\,C^2\,g(v,v)^2-b\,K(v)\,g(v,v)+c\,E(v).
+\end{equation}
+The minus sign in the middle term accounts for \(g(u,u)=-1\): on unit
+timelike vectors, \(Q(u)\) recovers the combination
+\(a\,C^2+b\,K(u)+c\,E(u)\) in Theorem~\ref{thm:core}(b). The first Bianchi
+identity and trace-freeness are not used in this section: quadrilinearity
+of \(C\) is enough to make \(K\) and \(E\) polynomial.
+
+\begin{proof}[Proof of Theorem~\ref{thm:core}(b), first assertion]
+The identity \(Q(rv)=r^4 Q(v)\) and the hypothesis imply \(Q(v)=0\) for
+every timelike \(v\). Fix a null vector \(k\) and the unit timelike
+vector \(t=(1,0)\). The function \(p(\varepsilon)=Q(k+\varepsilon t)\)
+is a polynomial in \(\varepsilon\). For every integer \(n\ge 1\), at
+least one of \(k\pm(n+1)t\) is timelike, because
+\begin{align*}
+  g\bigl(k+(n+1)t,k+(n+1)t\bigr)
+  +g\bigl(k-(n+1)t,k-(n+1)t\bigr)
+  &=2g(k,k)+2(n+1)^2 g(t,t)\\
+  &=-2(n+1)^2<0.
+\end{align*}
+Thus the product \(p(\varepsilon)p(-\varepsilon)\) has infinitely many
+roots, hence vanishes identically, and
+\(p(0)=Q(k)=c\,E(k)=0\). Since \(c\neq 0\), one has \(E(k)=0\).
+\end{proof}
+
+\section{Screen vanishing}
+
+\begin{proof}[Proof of Theorem~\ref{thm:core}(b), second assertion]
+The claim is immediate if \(k=0\). Assume therefore that \(k\) is null
+and nonzero. Then \(k=(k^0,\xi)\) with \(k^0\neq 0\), and
+\(\nu=\xi/k^0\) is a unit vector in \(W\). Homogeneity of \(E\) reduces
+the claim to the null vector \(\hat u=(1,\nu)\).
+
+Write \(M(x,y)=C(x,\hat u,y,\hat u)\). Pair symmetry makes \(M\)
+symmetric, and the pair antisymmetries give \(M(\hat u,\cdot)=0\). Let
+\((e_i)\) be an orthonormal basis of \(W\), write
+\(A_{ij}=M\bigl((0,e_i),(0,e_j)\bigr)\), and let
+\(P=I-\nu\nu^{\mathsf T}\) be the orthogonal projector of \(W\) onto
+\(\nu^\perp\). Set \(n=(0,\nu)\), so that \(\hat u=t+n\) with
+\(t=(1,0)\). Then \(M(t,\cdot)=-M(n,\cdot)\). Writing
+\(\lambda=M(n,n)=\nu^{\mathsf T}A\nu\) and \(w=A\nu\), the definition
+of \(E\) in the orthonormal frame of \(\R\times W\) becomes
+\[
+  E(\hat u)=\lambda^2-2\lVert w\rVert^2+\lVert A\rVert_F^2.
+\]
+Expanding the Frobenius square of
+\[
+  PAP=A-\nu w^{\mathsf T}-w\nu^{\mathsf T}+\lambda\,\nu\nu^{\mathsf T}
+\]
+and using \(\lVert\nu\rVert=1\), \(w=A\nu\) and
+\(\lambda=\nu^{\mathsf T}w\) gives the same quadratic form. Thus
+\begin{equation}
+\label{eq:frobenius}
+  E(\hat u)=\lVert PAP\rVert_F^2.
+\end{equation}
+In particular \(E(\hat u)=0\) if and only if the bilinear form of \(A\)
+vanishes on \(\nu^\perp\).
+
+If \(g(\hat u,x)=0\), then \(x^0=\langle\nu,x_{\mathrm{sp}}\rangle\), so
+\[
+  x=x^0\hat u+(0,\xi),\qquad
+  \xi=x_{\mathrm{sp}}-x^0\nu\in\nu^\perp.
+\]
+The same decomposition holds for \(y\). Since \(M\) vanishes whenever
+either argument is a multiple of \(\hat u\), one has
+\(M(x,y)=M\bigl((0,\xi),(0,\eta)\bigr)\). The right-hand side is a
+linear combination of the values of \(A\) on \(\nu^\perp\), hence
+vanishes. Scaling back to \(k\) gives \(C(x,k,y,k)=0\). Pair symmetry
+rewrites this as \(C(k,x,k,y)=0\).
+\end{proof}
+
+The identity~\eqref{eq:frobenius} is the only place in the argument
+where the Lorentz signs in \(E\) are used as a sum of squares on a
+screen. Trace-freeness of \(C\) is not required for this step; the pair
+symmetries are.
+
+\section{The null lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:core}(c)]
+Fix the unit timelike vector \(u=(1,0)\), and write \(W\) for the
+orthogonal complement of \(u\). For spatial arguments set
+\[
+  \mathcal{E}(x,y)=C(u,x,u,y),\qquad
+  H(x,y,z)=C(u,x,y,z).
+\]
+Let \(n\) be a unit spatial vector, and let \(x,y\) be spatial and
+orthogonal to \(n\). The vectors \(u\pm n\) are null, and \(x,y\) are
+orthogonal to both. Expanding the hypothesis for the two signs gives
+\begin{equation}
+\label{eq:electric}
+  \mathcal{E}(x,y)+C(n,x,n,y)=0
+\end{equation}
+and
+\begin{equation}
+\label{eq:magnetic}
+  H(x,n,y)+H(y,n,x)=0.
+\end{equation}
+
+The trace identity \(\sum_a\varepsilon_a C(e_a,x,e_a,y)=0\) reads
+\[
+  \mathcal{E}(x,y)=\sum_k C(e_k,x,e_k,y)
+\]
+on a spatial orthonormal frame. Take first \(x=y\) unit, and choose the
+frame so that \(e_1=x\). The term \(k=1\) vanishes by pair
+antisymmetry. For each of the remaining \(d-2\) indices,
+\eqref{eq:electric} gives \(C(e_k,x,e_k,x)=-\mathcal{E}(x,x)\). Therefore
+\((d-1)\mathcal{E}(x,x)=0\), so \(\mathcal{E}(x,x)=0\). Polarization
+yields \(\mathcal{E}=0\). Then~\eqref{eq:electric} gives \(C(n,x,n,y)=0\)
+for every unit spatial \(n\) and all spatial \(x,y\perp n\).
+
+The spatial block of \(C\) is an algebraic curvature tensor on \(W\).
+The preceding vanishing says that all of its sectional curvatures
+vanish. Polarization of the sectional curvature and the first Bianchi
+identity then give that the spatial block is identically zero. In
+detail: \(C(x,y,z,y)=0\) for all spatial \(x,y,z\), by scaling the
+second slot to a unit vector and reducing to the case already treated;
+polarization in the second and fourth slots yields
+\(C(x,y,z,w)+C(x,w,z,y)=0\); the first Bianchi identity then produces
+\(3C(x,y,z,w)=0\).
+
+It remains to treat \(H\). Pair antisymmetry makes \(H\) antisymmetric
+in its last two arguments. The relation~\eqref{eq:magnetic} with
+\(x=y\) gives \(H(x,n,x)=0\) whenever \(x\perp n\). For orthonormal
+spatial \(n,z\), the vectors
+\[
+  x'=\frac{n-z}{\sqrt2},\qquad
+  n'=\frac{n+z}{\sqrt2}
+\]
+are orthonormal. Expanding \(H(x',n',x')=0\) and using antisymmetry
+gives \(H(n,n,z)=0\). On an orthonormal spatial triple,
+\eqref{eq:magnetic} and antisymmetry make \(H\) totally antisymmetric,
+and the first Bianchi identity gives \(3H(x,n,y)=0\). Thus \(H=0\).
+The hypothesis \(d\ge 4\) is \(\dim W\ge 3\), which supplies the third
+spatial direction used here.
+
+Every component of \(C\) in the frame consisting of \(u\) and a spatial
+orthonormal basis therefore vanishes: the purely spatial components and
+the components with one time index have just been treated, the
+components with two time indices are \(\mathcal{E}\), and any component
+with a repeated time index vanishes by pair antisymmetry. Multilinearity
+gives \(C=0\).
+\end{proof}
+
+In the language of Coley, Milson, Pravda and Pravdov\'a, the hypothesis
+of Theorem~\ref{thm:core}(c) says that every null direction is aligned
+with \(C\) \cite{MilsonColey2004,ColeyMilson2004}. The proof above does
+not use that classification.
+
+\section{Geometric reading}
+
+On a smooth Lorentzian manifold the three algebraic steps are the
+pointwise content of the following statement, which is not a theorem of
+this note. If every small diamond has volume
+\(\omega_d\tau^d(1+o(\tau^2))\), then \(a_2=0\) for every axis, and
+part~(a) with the constants~\eqref{eq:a2} yields \(\Ric=0\). If the
+match continues through \(o(\tau^4)\) and the metric is already
+Ricci-flat, then \(a_4=0\) for every axis. If in addition \(a_4\) has
+the form~\eqref{eq:a4} with \(c\neq 0\), parts~(b) and~(c) yield
+\(C=0\). In Ricci-flat Lorentzian geometry, vanishing of the Weyl
+tensor is flatness.
+
+The expansion~\eqref{eq:vol}, the identification of \(a_2\)
+and \(a_4\), and the smooth dependence of diamond volume on the metric
+are geometric. They are not formalized here. Mathlib does not yet
+supply a Lorentzian manifold library in which causal diamonds can be
+stated.
+
+The nearest published rigidity theorem remains Schimming's result for
+truncated light cones~\cite{Schimming1988}. Comparison theorems for
+diamonds~\cite{BerthiereGibbonsSolodukhin2015} and the light-cone area
+theorem~\cite{ChoquetBruhat2009} address different quantities. The Lean
+proof of Theorem~\ref{thm:core} is recorded in
+\cite{GackstatterLean2026}. It uses the same Lorentz form, the same
+definition of an algebraic Weyl tensor, and the same three conclusions.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

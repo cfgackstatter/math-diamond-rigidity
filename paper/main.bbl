@@ -1,0 +1,67 @@
+\begin{thebibliography}{10}
+
+\bibitem{BerthiereGibbonsSolodukhin2015}
+C.~Berthiere, G.~Gibbons, and S.~N. Solodukhin.
+\newblock Comparison theorems for causal diamonds.
+\newblock {\em Physical Review D}, 92:064036, 2015.
+
+\bibitem{ChoquetBruhat2009}
+Y.~Choquet-Bruhat, P.~T. Chru{\'s}ciel, and J.~M. Mart{\'i}n-Garc{\'i}a.
+\newblock The light-cone theorem.
+\newblock {\em Classical and Quantum Gravity}, 26:135011, 2009.
+
+\bibitem{ColeyMilson2004}
+A.~Coley, R.~Milson, V.~Pravda, and A.~Pravdov{\'a}.
+\newblock Classification of the {W}eyl tensor in higher dimensions.
+\newblock {\em Classical and Quantum Gravity}, 21:L35--L41, 2004.
+
+\bibitem{MouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- {CADE} 28}, volume 12699 of {\em
+  Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{GackstatterLean2026}
+Christoph Gackstatter.
+\newblock Lean~4 formalization of the algebraic core of causal-diamond volume
+  rigidity.
+\newblock \texttt{Challenge.lean}, \texttt{Solution.lean}, and
+  \texttt{DiamondRigidity/}, 2026.
+\newblock Lean \texttt{v4.38.0-rc2} and Mathlib \texttt{v4.38.0-rc2}.
+
+\bibitem{Gackstatter1984}
+Fritz Gackstatter and Barbara Gackstatter.
+\newblock {{\"U}ber Volumendefekte und Kr{\"u}mmung in Riemannschen
+  Mannigfaltigkeiten mit Anwendungen in der Relativit{\"a}tstheorie}.
+\newblock {\em Annalen der Physik}, 41(1):35--44, 1984.
+\newblock Series 7.
+
+\bibitem{GibbonsSolodukhin2007}
+G.~W. Gibbons and S.~N. Solodukhin.
+\newblock The geometry of small causal diamonds.
+\newblock {\em Physics Letters B}, 649(4):317--324, 2007.
+
+\bibitem{MilsonColey2004}
+R.~Milson, A.~Coley, V.~Pravda, and A.~Pravdov{\'a}.
+\newblock Alignment and algebraically special tensors in {L}orentzian geometry.
+\newblock {\em International Journal of Geometric Methods in Modern Physics},
+  2:41--61, 2005.
+
+\bibitem{Schimming1988}
+Rainer Schimming.
+\newblock Lorentzian geometry as determined by the volumes of small truncated
+  light cones.
+\newblock {\em Archivum Mathematicum}, 24(1):5--15, 1988.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th {ACM} {SIGPLAN} International
+  Conference on Certified Programs and Proofs}, pages 367--381. ACM, 2020.
+
+\bibitem{Wang2019}
+Jingbo Wang.
+\newblock Geometry of small causal diamonds.
+\newblock {\em Physical Review D}, 100:064020, 2019.
+
+\end{thebibliography}

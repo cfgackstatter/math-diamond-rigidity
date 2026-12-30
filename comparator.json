@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DiamondRigidity.ricci_eq_zero_of_timelike",
+    "DiamondRigidity.weylE_eq_zero_of_timelike",
+    "DiamondRigidity.weyl_eq_zero_on_screen_of_weylE",
+    "DiamondRigidity.weyl_eq_zero_of_null"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

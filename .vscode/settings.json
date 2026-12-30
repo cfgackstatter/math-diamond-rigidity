@@ -1,0 +1,11 @@
+{
+  "files.exclude": {
+    "**/.lake": true
+  },
+  "files.watcherExclude": {
+    "**/.lake/**": true
+  },
+  "search.exclude": {
+    "**/.lake": true
+  }
+}

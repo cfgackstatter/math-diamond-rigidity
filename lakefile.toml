@@ -1,0 +1,27 @@
+name = "math_diamond_rigidity"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["DiamondRigidity", "Solution", "Challenge"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.38.0-rc2"
+
+# The proved library. No `sorry`.
+[[lean_lib]]
+name = "DiamondRigidity"
+
+# The proved declarations under the names used by `Challenge.lean`.
+[[lean_lib]]
+name = "Solution"
+
+# The frozen statement, Mathlib imports only. Its proofs are `sorry` by design.
+[[lean_lib]]
+name = "Challenge"

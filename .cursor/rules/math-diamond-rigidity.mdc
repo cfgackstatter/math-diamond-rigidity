@@ -1,0 +1,14 @@
+---
+description: Conventions for the diamond-rigidity paper
+alwaysApply: true
+---
+
+# math-diamond-rigidity
+
+- Keep the English theorem, `notes/candidate-theorem.md`, and later `Challenge.lean` identical in content.
+- Do not freeze a theorem until `notes/prior-art.md` records the nearest published and formalized results.
+- Lean files use the module system and Mathlib style.
+- Do not use `sorry` in proved library files.
+- Paper sources live in `paper/` and must compile with pdfLaTeX.
+- Record AI use in `notes/ai-use.md`.
+- Git tracks notes, paper sources, and Lean sources.
