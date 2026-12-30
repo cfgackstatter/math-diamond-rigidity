@@ -26,9 +26,9 @@ State on 30 December 2026:
   `https://github.com/cfgackstatter/math-diamond-rigidity`.
   Release `v1.0.1` is archived at Zenodo and includes the DOI in the
   paper. The all-versions DOI is `10.5281/zenodo.25793540`.
-- Palomar registration and a Hexagon submission are not started.
+- Palomar submission is in progress. Hexagon is not started.
 
 ## Next steps
 
-1. Palomar registration.
+1. Finish Palomar registration after the review.
 2. Hexagon submission, which needs an ORCID.

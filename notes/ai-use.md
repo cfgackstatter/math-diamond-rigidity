@@ -19,6 +19,7 @@ It is not an author.
 - Rename of the Lean library from the earlier `MathBounds` layout to `DiamondRigidity/`, matching the paper, and removal of leftover files from abandoned topics.
 - Notation polish in the null-lemma proof: the spatial electric bilinear form is written \(\mathcal{E}(x,y)\), so that it is distinct from the scalar contraction \(E(v)\).
 - First public GitHub commit and release `v1.0.0`. After the author enabled the Zenodo GitHub integration, the release was archived and the all-versions DOI `10.5281/zenodo.25793540` was inserted in `paper/references.bib`. Release `v1.0.1` archives that citation.
+- Palomar metadata repair in `formalization.yaml`: the local note is recorded as an original proof, cited papers use the Palomar source types, and the review status is `unchecked`.
 
 ## Human responsibility
 

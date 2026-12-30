@@ -24,20 +24,23 @@ sources:
   - title: The algebraic core of causal-diamond volume rigidity
     authors:
       - Christoph Gackstatter
-    type: preprint
+    type: original-proof
     location: paper/main.tex, Theorem 1
-    relationship: formalizes
+    relationship: other
     note: >-
+      First presentation of this algebraic core, in the same repository.
       Draft of 30 December 2026. The public repository is
       https://github.com/cfgackstatter/math-diamond-rigidity.
       The all-versions Zenodo DOI is 10.5281/zenodo.25793540.
       The geometric diamond-volume theorem is the motivation, not the
-      frozen statement.
+      frozen statement. Novelty of the geometric diamond-volume question
+      is recorded in notes/prior-art.md; this formalization is the
+      algebraic core on Minkowski space.
     author_endorsement: participated
   - title: Lorentzian geometry as determined by the volumes of small truncated light cones
     authors:
       - Rainer Schimming
-    type: article
+    type: paper
     relationship: background
     note: >-
       Nearest published rigidity theorem, for truncated light cones rather
@@ -48,7 +51,7 @@ sources:
       - G. W. Gibbons
       - S. N. Solodukhin
     id: doi:10.1016/j.physletb.2007.04.024
-    type: article
+    type: paper
     relationship: background
     note: Order-τ² diamond volume coefficient.
     author_endorsement: n/a
@@ -76,6 +79,7 @@ automation:
     - method: agent
       models:
         - Cursor Grok 4.6
+        - Cursor Grok 4.7
       framework: interactive coding agent in the editor, directed by the author
       prompting_notes: >-
         The agent proposed the algebraic core, searched the literature,
@@ -120,8 +124,9 @@ fidelity:
     the Lean theorems.
 
 review:
-  status: not reviewed
+  status: unchecked
   notes: >-
-    The statement agreement between Challenge.lean and Solution.lean was
+    The author checked the note and Lean files before deposit. The
+    statement agreement between Challenge.lean and Solution.lean was
     checked with scripts/compare_challenge.py, a local substitute. The
     Comparator tool itself has not been run.
