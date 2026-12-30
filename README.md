@@ -15,7 +15,8 @@ The nearest published and formalized results are in `notes/prior-art.md`.
   The proofs are in `DiamondRigidity/` and are exported by
   `Solution.lean`.
 - The paper is `paper/main.tex`.
-- Nothing is deposited.
+- The public repository is <https://github.com/cfgackstatter/math-diamond-rigidity>.
+- The all-versions Zenodo DOI is [10.5281/zenodo.25793540](https://doi.org/10.5281/zenodo.25793540).
 
 ## Layout
 

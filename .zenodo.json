@@ -1,0 +1,26 @@
+{
+  "title": "The algebraic core of causal-diamond volume rigidity",
+  "upload_type": "software",
+  "description": "Algebraic core of causal-diamond volume rigidity on Minkowski space. If the order-tau^2 and vacuum order-tau^4 diamond-volume coefficients vanish for every unit timelike axis, the Ricci and Weyl tensors vanish. The note is paper/main.tex. The Lean 4 proofs are in DiamondRigidity/ and are exported by Solution.lean. Challenge.lean states the theorem with sorry by design.",
+  "creators": [
+    {
+      "name": "Gackstatter, Christoph"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "causal diamonds",
+    "volume rigidity",
+    "Lean 4",
+    "Lorentzian geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/cfgackstatter/math-diamond-rigidity",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 # Palomar
 
 Palomar registration is for a frozen and proved theorem. The algebraic
-core is frozen and proved. Registration waits on a public deposit.
+core is frozen and proved. The public deposit is
+https://github.com/cfgackstatter/math-diamond-rigidity, archived at
+Zenodo under the all-versions DOI 10.5281/zenodo.25793540.

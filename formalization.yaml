@@ -28,8 +28,11 @@ sources:
     location: paper/main.tex, Theorem 1
     relationship: formalizes
     note: >-
-      Draft of 30 December 2026, not yet deposited. The geometric
-      diamond-volume theorem is the motivation, not the frozen statement.
+      Draft of 30 December 2026. The public repository is
+      https://github.com/cfgackstatter/math-diamond-rigidity.
+      The all-versions Zenodo DOI is 10.5281/zenodo.25793540.
+      The geometric diamond-volume theorem is the motivation, not the
+      frozen statement.
     author_endorsement: participated
   - title: Lorentzian geometry as determined by the volumes of small truncated light cones
     authors:
