@@ -45,8 +45,8 @@ python3 scripts/compare_challenge.py
 cd paper && make
 ```
 
-An arXiv source upload of the paper should include `paper/main.tex`,
-`paper/references.bib` and the generated `paper/main.bbl`.
+A Hexagon source upload of the paper should include `paper/main.tex`
+and `paper/references.bib`.
 
 The volume script needs NumPy, SymPy and mpmath:
 

@@ -21,8 +21,11 @@ It is not an author.
 - First public GitHub commit and release `v1.0.0`. After the author enabled the Zenodo GitHub integration, the release was archived and the all-versions DOI `10.5281/zenodo.25793540` was inserted in `paper/references.bib`. Release `v1.0.1` archives that citation.
 - Palomar metadata repair in `formalization.yaml`: the local note is recorded as an original proof, cited papers use the Palomar source types, and the review status is `unchecked`.
 - GitHub Pages was enabled for the documentation deploy, and Lean Action CI was restricted to `main`, pull requests, and manual runs so tag pushes no longer fail the Pages deploy.
+- A short AI-use section was added to `paper/main.tex` for the Hexagon methodology statement.
+- The ORCID URL `https://orcid.org/0009-0004-6327-257X` was added under the author name as contact information for the Hexagon deposit.
+- The AI-use section in `paper/main.tex` was rewritten to record the repeated Grok exchanges and to state that no part of the mathematics has been checked or understood by a human.
 
 ## Human responsibility
 
-The human author checks every theorem statement, citation, Lean declaration,
-and modeling hypothesis before deposit.
+The human contributor is responsible for the deposit.
+No part of the mathematics has been checked or understood by a human.

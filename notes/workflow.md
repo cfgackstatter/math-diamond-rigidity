@@ -16,7 +16,7 @@ to state causal diamonds.
 5. Match the paper statement to `Challenge.lean`.
 6. Deposit the public commit, Palomar record, and Hexagon source.
 
-State on 30 December 2026:
+State on 31 December 2026:
 
 - Steps 1--5 are done for the algebraic core. The frozen statement is
   `notes/candidate-theorem.md` and `Challenge.lean`. The proofs are in
@@ -26,9 +26,10 @@ State on 30 December 2026:
   `https://github.com/cfgackstatter/math-diamond-rigidity`.
   Release `v1.0.1` is archived at Zenodo and includes the DOI in the
   paper. The all-versions DOI is `10.5281/zenodo.25793540`.
-- Palomar submission is in progress. Hexagon is not started.
+- Palomar submission is in progress. The Hexagon source is prepared;
+  the deposit itself has not been made.
 
 ## Next steps
 
 1. Finish Palomar registration after the review.
-2. Hexagon submission, which needs an ORCID.
+2. The human contributor submits the Hexagon source.

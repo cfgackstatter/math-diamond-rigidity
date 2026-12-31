@@ -29,7 +29,7 @@ sources:
     relationship: other
     note: >-
       First presentation of this algebraic core, in the same repository.
-      Draft of 30 December 2026. The public repository is
+      Draft of 31 December 2026. The public repository is
       https://github.com/cfgackstatter/math-diamond-rigidity.
       The all-versions Zenodo DOI is 10.5281/zenodo.25793540.
       The geometric diamond-volume theorem is the motivation, not the
@@ -126,7 +126,7 @@ fidelity:
 review:
   status: unchecked
   notes: >-
-    The author checked the note and Lean files before deposit. The
-    statement agreement between Challenge.lean and Solution.lean was
-    checked with scripts/compare_challenge.py, a local substitute. The
+    No part of the mathematics has been checked or understood by a human.
+    The statement agreement between Challenge.lean and Solution.lean was
+    compared with scripts/compare_challenge.py, a local substitute. The
     Comparator tool itself has not been run.
